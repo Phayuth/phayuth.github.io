@@ -165,7 +165,14 @@ function updateSliders() {
     document.getElementById('nullspaceValue').textContent = state.nullspacePosition.toFixed(2);
 }
 
+function updateBranchFromConfiguration() {
+    if (Math.abs(state.q[2]) > 1e-9) {
+        state.branch = state.q[2] > 0 ? 1 : -1;
+    }
+}
+
 function redraw(message) {
+    updateBranchFromConfiguration();
     updateSliders();
     drawWorkspace();
     drawCspace();
