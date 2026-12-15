@@ -1,3 +1,5 @@
+const ntSansFont = getComputedStyle(document.documentElement).getPropertyValue('--nt-font-sans').trim();
+
 const state = {
     lengths: [1, 1, 1],
     target: [1, 2],
@@ -12,7 +14,7 @@ const plotLayout = {
     paper_bgcolor: 'white',
     plot_bgcolor: 'rgba(240, 240, 240, 0.5)',
     margin: { l: 55, r: 20, t: 20, b: 50 },
-    font: { family: 'Arial, sans-serif', size: 12, color: '#333' },
+    font: { family: ntSansFont, size: 12, color: '#333' },
     showlegend: true
 };
 

@@ -1,0 +1,166 @@
+html,
+body {
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+.content {
+    display: flex;
+    min-height: 0;
+    height: 100vh;
+    overflow: hidden;
+    padding: 1rem;
+}
+
+#localcontainer {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+#localsidebar {
+    flex: 0 0 min(35rem, 48vw);
+    background: var(--nt-paper);
+    padding: 1rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--nt-radius);
+    box-sizing: border-box;
+}
+
+#framePlot {
+    flex: 1;
+    min-width: 0;
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-line);
+    border-radius: var(--nt-radius);
+}
+
+#localsidebar input {
+    width: 5rem;
+    margin: 0.2rem 0.35rem 0.2rem 0;
+}
+
+#localsidebar button {
+    margin: 0.2rem 0.35rem 0.2rem 0;
+}
+
+.outputField {
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 5px;
+    box-sizing: border-box;
+}
+
+#localsidebar input.outputField {
+    width: 100%;
+}
+
+#localsidebar h3 {
+    margin: 1rem 0 0.5rem;
+}
+
+.transform-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+#localsidebar .control-section {
+    min-width: 0;
+}
+
+#localsidebar .control-section h3 {
+    margin: 0 0 0.5rem;
+}
+
+.translation-fields {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+}
+
+#localsidebar .translation-fields input,
+#localsidebar .rotation-fields input {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.rotation-help {
+    margin: 0 0 0.5rem;
+}
+
+.rotation-fields {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 5rem) max-content;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+#localsidebar .rotation-fields button {
+    margin: 0;
+    padding-right: 0.65rem;
+    padding-left: 0.65rem;
+    white-space: nowrap;
+}
+
+#localsidebar .section-action {
+    width: 100%;
+    margin: 0.65rem 0 0;
+}
+
+@media (max-width: 480px) {
+    .transform-controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+    }
+
+    .content {
+        display: block;
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 3.5rem);
+        margin-left: 0;
+        overflow: visible;
+        padding: 1rem;
+    }
+
+    #localcontainer {
+        min-height: calc(100vh - 7rem);
+        flex-direction: column;
+    }
+
+    #localsidebar {
+        flex: 0 0 auto;
+    }
+
+    #framePlot {
+        min-height: 55vh;
+    }
+}

@@ -1,0 +1,36 @@
+.unit-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.unit-table th,
+.unit-table td {
+    border: 1px solid var(--nt-line);
+    padding: 12px;
+    text-align: left;
+}
+
+.unit-table th {
+    background: var(--nt-paper);
+    font-weight: bold;
+}
+
+.unit-table tr:nth-child(even) {
+    background: var(--nt-paper);
+}
+
+.unit-table .highlight {
+    background: #fff3cd;
+    font-weight: bold;
+}
+
+.error {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.unit-value-input {
+    width: 7.5rem;
+    margin-right: 0.6rem;
+}

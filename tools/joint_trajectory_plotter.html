@@ -5,64 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joint Trajectory Plotter</title>
-    <link rel="stylesheet" href="../style.css">
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-    <style>
-        .plot-container {
-            background-color: white;
-            border-radius: 4px;
-            padding: 20px;
-            margin: 20px 0;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .csv-preview {
-            max-height: 300px;
-            overflow: auto;
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 15px;
-            margin: 15px 0;
-        }
-
-        .csv-preview table {
-            width: 100%;
-            border-collapse: collapse;
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-        }
-
-        .csv-preview th,
-        .csv-preview td {
-            border: 1px solid #ddd;
-            padding: 5px 8px;
-            text-align: center;
-        }
-
-        .csv-preview th {
-            background-color: #f5f5f5;
-            font-weight: bold;
-        }
-
-        .status-message {
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 4px;
-        }
-
-        .status-success {
-            background-color: #d4edda;
-            border: 1px solid #c3e6cb;
-            color: #155724;
-        }
-
-        .status-error {
-            background-color: #f8d7da;
-            border: 1px solid #f5c6cb;
-            color: #721c24;
-        }
-    </style>
+    <link rel="stylesheet" href="../stylesheets/nobbytheme.css">
+    <link rel="stylesheet" href="../stylesheets/joint_trajectory_plotter.css">
 </head>
 
 <body>
@@ -92,9 +37,9 @@
             <button type="button" class="btn-copy" onclick="exportPlot()">Export Plot</button>
         </div>
 
-        <div id="statusMessage" class="status-message" style="display: none;"></div>
+        <div id="statusMessage" class="status-message"></div>
 
-        <div id="csvPreview" class="csv-preview" style="display: none;">
+        <div id="csvPreview" class="csv-preview">
             <h3>CSV Data Preview:</h3>
             <table id="previewTable"></table>
         </div>
@@ -128,7 +73,7 @@
         </div>
 
         <div id="plotContainer" class="plot-container">
-            <div id="trajectoryPlot" style="width: 100%; height: auto;"></div>
+            <div id="trajectoryPlot"></div>
         </div>
 
         <div class="version-info">

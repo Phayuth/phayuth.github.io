@@ -1,4 +1,5 @@
 // Bezier Generator JavaScript
+const ntSansFont = getComputedStyle(document.documentElement).getPropertyValue('--nt-font-sans').trim();
 const canvasPosition = document.getElementById('canvasPosition');
 const ctxPosition = canvasPosition.getContext('2d');
 
@@ -92,8 +93,8 @@ function updateControlPointsDisplay() {
     controlPoints.forEach((point, index) => {
         html += `<tr>`;
         html += `<td style="padding: 8px; border: 1px solid #ddd; text-align: center;">$P_{${index}}$</td>`;
-        html += `<td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-family: monospace;">${point.x.toFixed(3)}</td>`;
-        html += `<td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-family: monospace;">${point.y.toFixed(3)}</td>`;
+        html += `<td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-family: var(--nt-font-mono);">${point.x.toFixed(3)}</td>`;
+        html += `<td style="padding: 8px; border: 1px solid #ddd; text-align: center; font-family: var(--nt-font-mono);">${point.y.toFixed(3)}</td>`;
         html += `</tr>`;
     });
 
@@ -351,7 +352,7 @@ function drawPositionAxes() {
     ctxPosition.stroke();
 
     // X-axis ticks and grid
-    ctxPosition.font = '12px Arial';
+    ctxPosition.font = `12px ${ntSansFont}`;
     ctxPosition.fillStyle = 'black';
     ctxPosition.textAlign = 'center';
     ctxPosition.textBaseline = 'top';
@@ -479,6 +480,7 @@ function plotPosition(bezierX, bezierY) {
 
     const layout = {
         title: 'Bezier Curve Position',
+        font: { family: ntSansFont },
         width: 1000,
         height: 1000,
         xaxis: {
@@ -522,6 +524,7 @@ function plotVelocity(tValues, velocityX, velocityY) {
 
     const layout = {
         title: 'Velocity vs Time',
+        font: { family: ntSansFont },
         xaxis: {
             title: 't',
             range: [0, 1]
@@ -559,6 +562,7 @@ function plotAcceleration(tValues, accelerationX, accelerationY) {
 
     const layout = {
         title: 'Acceleration vs Time',
+        font: { family: ntSansFont },
         xaxis: {
             title: 't',
             range: [0, 1]

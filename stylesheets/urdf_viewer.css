@@ -1,0 +1,143 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.content {
+    display: flex;
+    min-height: 0;
+    height: 100vh;
+    padding: 12px;
+    overflow: hidden;
+}
+
+#localcontainer {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    gap: 12px;
+}
+
+#localsidebar {
+    flex: 0 0 min(31rem, 42vw);
+    background: var(--nt-paper);
+    padding: 1rem;
+    overflow-y: auto;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--nt-radius);
+}
+
+#framePlot {
+    flex: 1;
+    min-width: 0;
+    background: var(--nt-paper);
+    border: 1px solid var(--nt-line);
+    border-radius: var(--nt-radius);
+}
+
+.matrix {
+    margin: 0.65rem 0;
+    border: 1px solid var(--nt-line);
+    padding: 0.65rem;
+    border-radius: 5px;
+    background: var(--nt-surface);
+}
+
+.matrix-title {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.matrix-row {
+    font-family: var(--nt-font-mono);
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: pre;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+}
+
+.slider-label {
+    min-width: 0;
+    font-size: 0.82rem;
+    white-space: nowrap;
+}
+
+.slider-input {
+    flex: 1;
+    margin: 0;
+    min-width: 80px;
+}
+
+.file-load-section {
+    margin-bottom: 1rem;
+}
+
+.urdf-file-input {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.35rem;
+}
+
+.sample-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.sample-buttons button {
+    flex: 1 1 auto;
+}
+
+@media (max-width: 760px) {
+    html,
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    body {
+        display: block;
+    }
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+    }
+
+    .content {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-left: 0;
+        padding: 16px;
+        overflow: visible;
+    }
+
+    #localcontainer {
+        height: auto;
+        min-height: calc(100vh - 8rem);
+        flex-direction: column;
+    }
+
+    #localsidebar {
+        flex: 0 0 auto;
+        max-height: 45vh;
+    }
+
+    #framePlot {
+        min-height: 55vh;
+    }
+}

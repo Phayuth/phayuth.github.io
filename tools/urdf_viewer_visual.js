@@ -259,6 +259,8 @@ function applyTransformationMatrix(object, matrix) {
     object.applyMatrix4(threeMatrix);
 }
 
+const ntSansFont = getComputedStyle(document.documentElement).getPropertyValue('--nt-font-sans').trim();
+
 function addLinkLabel(frame, linkName, index) {
     // Create smaller text label using canvas
     const canvas = document.createElement('canvas');
@@ -274,7 +276,7 @@ function addLinkLabel(frame, linkName, index) {
     context.strokeRect(0, 0, canvas.width, canvas.height);
 
     context.fillStyle = '#000000';
-    context.font = '10px Arial'; // Smaller font
+    context.font = `10px ${ntSansFont}`; // Smaller font
     context.textAlign = 'center';
     context.fillText(linkName, canvas.width / 2, 13); // Adjusted vertical position
 

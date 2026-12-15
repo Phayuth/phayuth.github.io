@@ -6,77 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Simple URDF Parser</title>
-    <link rel="stylesheet" href="../style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <style>
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        #localcontainer {
-            display: flex;
-            height: 100%;
-            width: 100%;
-        }
-
-        #localsidebar {
-            width: 500px;
-            background: #eee;
-            padding: 10px;
-            overflow-y: auto;
-        }
-
-        #framePlot {
-            flex: 1;
-            background: #f5f5f5;
-        }
-
-        .matrix {
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            padding: 10px;
-            background: #fff;
-        }
-
-        .matrix-title {
-            font-weight: bold;
-            margin-bottom: 5px;
-        }
-
-        .matrix-row {
-            font-family: 'Courier New', monospace;
-            font-size: 12px;
-            line-height: 1.2;
-            white-space: pre;
-        }
-
-        .slider-container {
-            display: flex;
-            align-items: center;
-            margin-bottom: 8px;
-            gap: 8px;
-        }
-
-        .slider-label {
-            min-width: 250px;
-            font-size: 13px;
-            white-space: nowrap;
-        }
-
-        .slider-input {
-            flex: 1;
-            margin: 0;
-            min-width: 150px;
-        }
-    </style>
+    <link rel="stylesheet" href="../stylesheets/nobbytheme.css">
+    <link rel="stylesheet" href="../stylesheets/urdf_viewer.css">
 </head>
 
-<body>
+<body class="tool-fullscreen">
     <div class="sidebar">
         <a href="../index.html">Home</a>
     </div>
@@ -87,9 +22,9 @@
                 <h1>Simple URDF Parser</h1>
                 <div id="controls">
                     <h3>URDF File</h3>
-                    <div style="margin-bottom: 15px;">
-                        <input type="file" id="urdfFileInput" accept=".urdf,.xml" style="margin-bottom: 5px; display: block; width: 100%;">
-                        <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                    <div class="file-load-section">
+                        <input type="file" id="urdfFileInput" accept=".urdf,.xml" class="urdf-file-input">
+                        <div class="sample-buttons">
                             <button type="button" class="btn-generate" onclick="loadSampleURDF()">Load Sample URDF</button>
                             <button type="button" class="btn-generate" onclick="loadSampleURDFVisual()">Load Sample URDF with Visual</button>
                         </div>

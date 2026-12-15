@@ -1,0 +1,56 @@
+.csv-preview {
+    max-height: 300px;
+    overflow: auto;
+    background-color: var(--nt-surface);
+    border: 1px solid var(--nt-line);
+    border-radius: 4px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.csv-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--nt-font-mono);
+    font-size: 12px;
+}
+
+.csv-preview th,
+.csv-preview td {
+    border: 1px solid var(--nt-line);
+    padding: 5px 8px;
+    text-align: center;
+}
+
+.csv-preview th {
+    background-color: var(--nt-paper);
+    font-weight: bold;
+}
+
+.status-message {
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+}
+
+#statusMessage,
+#csvPreview {
+    display: none;
+}
+
+#trajectoryPlot {
+    width: 100%;
+    min-height: 18rem;
+}
+
+.status-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.status-error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}

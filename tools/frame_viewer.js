@@ -88,7 +88,7 @@ function rotMatrixToQuat(R) {
 }
 
 function showMatrix() {
-    const matStr = T_child.map(r => r.map(v => v.toFixed(4)).join(", ")).join(", ");
+    const matStr = T_child.map(r => r.map(v => v.toFixed(4)).join(", ")).join("\n");
     document.getElementById("matrixOutput").value = matStr;
     const pos = [T_child[0][3], T_child[1][3], T_child[2][3]];
     const quat = rotMatrixToQuat(T_child);

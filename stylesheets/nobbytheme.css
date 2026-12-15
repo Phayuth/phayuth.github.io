@@ -1,0 +1,514 @@
+/*
+ * nobbytheme: small, local styles for this static site.
+ * Keep the palette and shared page elements here. Tool-specific layout belongs
+ * in a nearby page stylesheet when a tool needs one.
+ */
+:root {
+  --nt-green: #4CAF50;
+  --nt-blue: #2196F3;
+  --nt-ink: #24313a;
+  --nt-muted: #627078;
+  --nt-line: #dce3e2;
+  --nt-paper: #f7f9f8;
+  --nt-surface: #ffffff;
+
+  --nt-green-hover: #388e3c;
+  --nt-blue-hover: #1976d2;
+  --nt-green-soft: #edf7ee;
+  --nt-blue-soft: #edf6fd;
+  --nt-nav-bg: #333;
+  --nt-nav-hover: #575757;
+  --nt-nav-ink: #ffffff;
+  --nt-radius: 8px;
+  --nt-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --nt-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--nt-ink);
+  background: var(--nt-paper);
+  font-family: var(--nt-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* Shared left navigation */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 2;
+  display: flex;
+  width: 200px;
+  height: 100vh;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  padding: 18px 12px;
+  background: var(--nt-nav-bg);
+}
+
+.sidebar a {
+  display: block;
+  padding: 9px 11px;
+  border-radius: 6px;
+  color: var(--nt-nav-ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.sidebar a:hover,
+.sidebar a:focus-visible {
+  color: var(--nt-nav-ink);
+  background: var(--nt-nav-hover);
+}
+
+/* Main page area. Tool pages can override padding in their local stylesheet. */
+.content {
+  width: calc(100% - 200px);
+  min-width: 0;
+  flex: 1;
+  margin-left: 200px;
+  padding: 30px clamp(20px, 4vw, 48px);
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.site-page .content > p,
+.site-page .content > ul,
+.site-page .content > ol,
+.site-page .content > pre {
+  max-width: 82ch;
+}
+
+.site-page .content iframe {
+  max-width: 100%;
+  border: 0;
+}
+
+/* Type and links */
+h1,
+h2,
+h3,
+h4 {
+  color: var(--nt-ink);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 2rem 0 0.7rem;
+  font-size: 1.35rem;
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  margin: 1.5rem 0 0.55rem;
+  font-size: 1.08rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--nt-blue-hover);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  color: var(--nt-green-hover);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(33, 150, 243, 0.4);
+  outline-offset: 2px;
+}
+
+/* Code and long technical output */
+.content pre {
+  max-width: 100%;
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--nt-line);
+  border-radius: 6px;
+  background: #f0f3f2;
+  color: #263238;
+  font-family: var(--nt-font-mono);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.content code {
+  padding: 0.08em 0.3em;
+  border-radius: 4px;
+  background: #edf0ef;
+  color: #263238;
+  font-family: var(--nt-font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.content pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Tables */
+.content table {
+  width: 100%;
+  margin: 1.25rem 0;
+  border-collapse: collapse;
+  background: var(--nt-surface);
+}
+
+.content th,
+.content td {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--nt-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.content th {
+  background: #eef2f1;
+  font-weight: 600;
+}
+
+.content tr:nth-child(even) td {
+  background: #fafcfb;
+}
+
+.publication-table th:first-child {
+  width: 5rem;
+}
+
+/* Forms and common tool controls */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--nt-green);
+  border-radius: 5px;
+  background: var(--nt-green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+button:hover {
+  border-color: var(--nt-green-hover);
+  background: var(--nt-green-hover);
+}
+
+.content input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+.content select,
+.content textarea {
+  max-width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #bac6c4;
+  border-radius: 5px;
+  background: var(--nt-surface);
+  color: var(--nt-ink);
+}
+
+.content input:focus-visible,
+.content select:focus-visible,
+.content textarea:focus-visible {
+  border-color: var(--nt-blue);
+}
+
+.content input[type="checkbox"],
+.content input[type="radio"],
+.content input[type="range"] {
+  accent-color: var(--nt-green);
+}
+
+.content label {
+  color: var(--nt-muted);
+  font-weight: 600;
+}
+
+.content textarea {
+  width: 100%;
+  min-height: 8rem;
+  resize: vertical;
+  font-family: var(--nt-font-mono);
+}
+
+.content .btn-copy {
+  border-color: var(--nt-blue);
+  background: var(--nt-blue);
+}
+
+.content .btn-copy:hover {
+  border-color: var(--nt-blue-hover);
+  background: var(--nt-blue-hover);
+}
+
+.content .form-group,
+.content .checkbox-group {
+  margin: 0 0 1rem;
+}
+
+.content .checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+}
+
+.content .checkbox-item label {
+  font-weight: 400;
+}
+
+.content .file-input-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+/* Simple panels used by the tools */
+.content .info-panel,
+.content .instructions {
+  margin: 1.25rem 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--nt-line);
+  border-radius: var(--nt-radius);
+  background: var(--nt-surface);
+}
+
+.content .info-panel h3,
+.content .instructions h3 {
+  margin-top: 0;
+}
+
+.content .info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.content .info-section {
+  padding: 0.9rem;
+  border: 1px solid var(--nt-line);
+  border-radius: 5px;
+  background: var(--nt-paper);
+}
+
+.content .info-section h4 {
+  margin: 0 0 0.55rem;
+}
+
+.content .info-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--nt-line);
+}
+
+.content .info-item:last-child {
+  border-bottom: 0;
+}
+
+.content .info-label {
+  color: var(--nt-muted);
+  font-weight: 600;
+}
+
+.content .info-value {
+  color: var(--nt-ink);
+  font-family: var(--nt-font-mono);
+}
+
+.content .version-info {
+  margin-top: 1rem;
+  color: var(--nt-muted);
+  font-size: 0.8rem;
+}
+
+/* Home page */
+.welcome-card {
+  margin: 0 0 1.25rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--nt-line);
+  border-radius: var(--nt-radius);
+  background: var(--nt-surface);
+}
+
+.welcome-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.welcome-heading {
+  margin: 0 0 0.8rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 3px solid var(--nt-green);
+}
+
+.welcome-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.welcome-text p {
+  max-width: none;
+  color: var(--nt-muted);
+}
+
+.welcome-text p:last-child {
+  margin-bottom: 0;
+}
+
+.welcome-image {
+  flex: 0 0 170px;
+}
+
+.welcome-image img {
+  display: block;
+  width: 170px;
+  height: 170px;
+  border: 3px solid var(--nt-blue-soft);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.section-card {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--nt-line);
+  border-radius: var(--nt-radius);
+  background: var(--nt-surface);
+}
+
+.section-card h2 {
+  margin: 0 0 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--nt-line);
+  font-size: 1.08rem;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-content a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.1rem;
+  border-bottom: 1px solid #edf0ef;
+  color: var(--nt-ink);
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.card-content a:last-child {
+  border-bottom: 0;
+}
+
+.card-content a:hover {
+  color: var(--nt-green-hover);
+}
+
+.card-content a img {
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+@media (max-width: 760px) {
+  body:not(.tool-fullscreen) {
+    display: block;
+  }
+
+  body:not(.tool-fullscreen) .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 0;
+  }
+
+  body:not(.tool-fullscreen) .sidebar a {
+    padding: 8px 10px;
+  }
+
+  body:not(.tool-fullscreen) .content {
+    width: 100%;
+    margin-left: 0;
+    padding: 22px 16px;
+  }
+
+  .welcome-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .welcome-image {
+    align-self: center;
+    flex: 0 0 auto;
+  }
+
+  .welcome-image img {
+    width: 112px;
+    height: 112px;
+  }
+
+  body:not(.tool-fullscreen) .content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .welcome-image img {
+    width: 96px;
+    height: 96px;
+  }
+}

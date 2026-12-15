@@ -1,0 +1,233 @@
+.tool-intro {
+    color: var(--nt-muted);
+    line-height: 1.6;
+    max-width: 850px;
+}
+
+.gcc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(290px, .65fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.gcc-panel {
+    background: var(--nt-surface);
+    border: 1px solid var(--nt-line);
+    border-radius: var(--nt-radius);
+    padding: 1.25rem;
+}
+
+.gcc-panel h2,
+.gcc-panel h3 {
+    margin-top: 0;
+    color: var(--nt-ink);
+    border-bottom: 2px solid var(--nt-green);
+    padding-bottom: 9px;
+}
+
+.gcc-panel h3 {
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+.gcc-presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -2px 0 20px;
+}
+
+.gcc-presets button {
+    margin: 0;
+    padding: 7px 11px;
+    color: var(--nt-ink);
+    background: var(--nt-green-soft);
+    border: 1px solid var(--nt-line);
+    font-size: 13px;
+}
+
+.gcc-presets button:hover {
+    background: var(--nt-green-soft);
+}
+
+.gcc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+}
+
+.gcc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gcc-field.full {
+    grid-column: 1 / -1;
+}
+
+.gcc-field label {
+    width: auto;
+    margin: 0;
+    font-size: 13px;
+    color: var(--nt-ink);
+}
+
+.gcc-field input,
+.gcc-field select {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid var(--nt-line);
+    border-radius: 5px;
+    background: var(--nt-surface);
+    font-size: 14px;
+}
+
+.gcc-field select[multiple] {
+    height: 112px;
+}
+
+.gcc-checks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    margin-top: 3px;
+}
+
+.gcc-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    color: var(--nt-ink);
+    font-size: 14px;
+    line-height: 1.35;
+    background: var(--nt-paper);
+    border: 1px solid var(--nt-line);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gcc-check:hover {
+    background: var(--nt-green-soft);
+    border-color: var(--nt-green);
+}
+
+.gcc-check input {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: var(--nt-green);
+}
+
+.gcc-output {
+    position: sticky;
+    top: 20px;
+}
+
+.gcc-output textarea {
+    width: 100%;
+    height: 150px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.gcc-status {
+    min-height: 20px;
+    color: var(--nt-green);
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.gcc-status.warning {
+    color: #a15c00;
+}
+
+.gcc-button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.gcc-button-row button {
+    margin: 0;
+    padding: 8px 14px;
+}
+
+.gcc-reference {
+    margin-top: 20px;
+    overflow-x: auto;
+}
+
+.gcc-reference input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--nt-line);
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.gcc-reference table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: var(--nt-surface);
+}
+
+.gcc-reference th,
+.gcc-reference td {
+    text-align: left;
+    vertical-align: top;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--nt-line);
+}
+
+.gcc-reference th {
+    color: var(--nt-ink);
+    background: var(--nt-green-soft);
+}
+
+.gcc-reference code {
+    color: var(--nt-green-hover);
+    white-space: nowrap;
+}
+
+.gcc-add {
+    margin: 0;
+    padding: 5px 9px;
+    background: var(--nt-green);
+    font-size: 12px;
+}
+
+.gcc-add:hover {
+    background: var(--nt-green-hover);
+}
+
+@media (max-width: 900px) {
+    .gcc-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .gcc-output {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .gcc-form-grid,
+    .gcc-checks {
+        grid-template-columns: 1fr;
+    }
+}

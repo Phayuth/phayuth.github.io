@@ -1,3 +1,5 @@
+const ntSansFont = getComputedStyle(document.documentElement).getPropertyValue('--nt-font-sans').trim();
+
 let trajectoryData = null;
 
 function showStatus(message, isError = false) {
@@ -160,8 +162,9 @@ function createPlot(data) {
     const layout = {
         title: {
             text: `Joint Trajectory Plot (${numJoints} DOF Robot)`,
-            font: { size: 20 }
+            font: { family: ntSansFont, size: 20 }
         },
+        font: { family: ntSansFont },
         showlegend: false,
         grid: {
             rows: numJoints,

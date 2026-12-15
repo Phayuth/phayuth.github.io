@@ -6,40 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document Size Unit Converter</title>
-    <link rel="stylesheet" href="../style.css">
-    <style>
-        .unit-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        .unit-table th,
-        .unit-table td {
-            border: 1px solid #ddd;
-            padding: 12px;
-            text-align: left;
-        }
-
-        .unit-table th {
-            background: #f1f3f4;
-            font-weight: bold;
-        }
-
-        .unit-table tr:nth-child(even) {
-            background: #f9f9f9;
-        }
-
-        .unit-table .highlight {
-            background: #fff3cd;
-            font-weight: bold;
-        }
-
-        .error {
-            color: #dc3545;
-            font-weight: bold;
-        }
-    </style>
+    <link rel="stylesheet" href="../stylesheets/nobbytheme.css">
+    <link rel="stylesheet" href="../stylesheets/latex_size_calculator.css">
 </head>
 
 <body>
@@ -56,7 +24,7 @@
             <div class="form-group">
                 <label for="inputValue">Value:</label>
                 <input type="number" id="inputValue" step="any" placeholder="Enter value"
-                    style="width: 120px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-right: 10px;">
+                    class="unit-value-input">
                 <select id="inputUnit">
                     <option value="pt">pt (Points)</option>
                     <option value="pc">pc (Picas)</option>

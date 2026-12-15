@@ -1,5 +1,6 @@
 const canvas = document.getElementById('frameCanvas');
 const context = canvas.getContext('2d');
+const ntSansFont = getComputedStyle(document.documentElement).getPropertyValue('--nt-font-sans').trim();
 const formulaRender = document.getElementById('formulaRender');
 const colors = ['#087f8c', '#e56b57', '#d69a2d', '#6d5cae', '#2f8f83', '#bd5d4b', '#55738b'];
 const state = {
@@ -33,7 +34,7 @@ function resizeCanvas() {
 }
 function point(frame) { return { x: frame.x * canvas.clientWidth, y: frame.y * canvas.clientHeight }; }
 function frameDimensions(frame) {
-    context.font = '700 12px Arial';
+    context.font = `700 12px ${ntSansFont}`;
     return { width: Math.max(72, context.measureText(`{${frame.name}}`).width + 24), height: 42 };
 }
 function frameBoundaryDistance(frame, ux, uy) {
@@ -55,13 +56,13 @@ function drawTransformBadge(from, to, relation, color) {
     const start = point(from); const finish = point(to); const centerX = (start.x + finish.x) / 2; const centerY = (start.y + finish.y) / 2;
     const longestName = Math.max(relation.from.length, relation.to.length);
     const labelSize = Math.max(8, Math.min(11, 72 / Math.max(8, longestName)));
-    context.font = `700 ${labelSize}px Arial`;
+    context.font = `700 ${labelSize}px ${ntSansFont}`;
     const labelWidth = Math.max(context.measureText(relation.from).width, context.measureText(relation.to).width);
     const radius = Math.max(24, Math.min(44, labelWidth / 2 + 18));
     context.beginPath(); context.arc(centerX, centerY, radius, 0, Math.PI * 2); context.fillStyle = '#fff'; context.fill();
     context.lineWidth = 2; context.strokeStyle = color; context.stroke();
-    context.fillStyle = '#243242'; context.textAlign = 'left'; context.textBaseline = 'middle'; context.font = '700 18px Georgia'; context.fillText('H', centerX - 15, centerY + 1);
-    context.font = `700 ${labelSize}px Arial`; context.fillText(relation.from, centerX + 1, centerY - 10); context.fillText(relation.to, centerX + 1, centerY + 11);
+    context.fillStyle = '#243242'; context.textAlign = 'left'; context.textBaseline = 'middle'; context.font = `700 18px ${ntSansFont}`; context.fillText('H', centerX - 15, centerY + 1);
+    context.font = `700 ${labelSize}px ${ntSansFont}`; context.fillText(relation.from, centerX + 1, centerY - 10); context.fillText(relation.to, centerX + 1, centerY + 11);
 }
 function draw() {
     const width = canvas.clientWidth; const height = canvas.clientHeight;
@@ -79,7 +80,7 @@ function draw() {
     state.frames.forEach((frame, index) => {
         const { x, y } = point(frame); const dimensions = frameDimensions(frame); const color = colors[index % colors.length];
         context.beginPath(); context.roundRect(x - dimensions.width / 2, y - dimensions.height / 2, dimensions.width, dimensions.height, 7); context.fillStyle = '#fff'; context.fill(); context.lineWidth = 3; context.strokeStyle = color; context.stroke();
-        context.fillStyle = color; context.font = '700 12px Arial'; context.textAlign = 'center'; context.textBaseline = 'middle'; context.fillText(`{${frame.name}}`, x, y);
+        context.fillStyle = color; context.font = `700 12px ${ntSansFont}`; context.textAlign = 'center'; context.textBaseline = 'middle'; context.fillText(`{${frame.name}}`, x, y);
     });
 }
 function updateSelectors() {

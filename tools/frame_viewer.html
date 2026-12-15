@@ -6,68 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Frame Viewer</title>
-    <link rel="stylesheet" href="../style.css">
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-    <style>
-        html,
-        body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        #localcontainer {
-            display: flex;
-            height: 100%;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        #localsidebar {
-            flex: 0 0 560px;
-            background: #eee;
-            padding: 10px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            box-sizing: border-box;
-        }
-
-        #framePlot {
-            flex: 1;
-            min-width: 0;
-            background: #fff;
-        }
-
-        input {
-            width: 80px;
-            margin-right: 8px;
-            margin-top: 3px;
-            margin-bottom: 3px;
-        }
-
-        button {
-            margin-right: 8px;
-            margin-top: 3px;
-            margin-bottom: 3px;
-        }
-
-        .outputField {
-            width: 100%;
-            margin-top: 8px;
-            margin-bottom: 5px;
-            box-sizing: border-box;
-        }
-
-        h3 {
-            margin-bottom: 8px;
-            margin-top: 15px;
-        }
-    </style>
+    <link rel="stylesheet" href="../stylesheets/nobbytheme.css">
+    <link rel="stylesheet" href="../stylesheets/frame_viewer.css">
 </head>
 
-<body>
+<body class="tool-fullscreen">
     <div class="sidebar">
         <a href="../index.html">Home</a>
     </div>
@@ -80,35 +24,45 @@
                 frame's
                 translation and rotation, and view its transformation matrix and pose.
 
-                <h3>Translation</h3>
-                <div style="margin-bottom: 8px;">
-                    X: <input id="xInput" type="number" value="2" step="0.1"><br>
-                    Y: <input id="yInput" type="number" value="1" step="0.1"><br>
-                    Z: <input id="zInput" type="number" value="1" step="0.1"><br>
-                </div>
-                <button type="button" class="btn-generate" onclick="updatePlot()">Update Translation</button>
+                <div class="transform-controls">
+                    <section class="control-section">
+                        <h3>Translation</h3>
+                        <p class="rotation-help">Translation in meters on each axis then click the update button.</p>
+                        <div class="translation-fields">
+                            <label for="xInput">X:</label>
+                            <input id="xInput" type="number" value="2" step="0.1">
+                            <label for="yInput">Y:</label>
+                            <input id="yInput" type="number" value="1" step="0.1">
+                            <label for="zInput">Z:</label>
+                            <input id="zInput" type="number" value="1" step="0.1">
+                        </div>
+                        <button type="button" class="btn-generate section-action" onclick="updatePlot()">Update Translation</button>
+                    </section>
 
-                <h3>Rotation</h3>
-                <div style="margin-bottom: 8px;">
-                    Rotation in Δ degrees around each axis by clicking the corresponding button.<br><br>
-                    ΔX (deg): <input id="rotXInput" type="number" value="10"><button type="button" class="btn-generate"
-                        onclick="rotateChild('x')">Rotate
-                    </button><br>
-                    ΔY (deg): <input id="rotYInput" type="number" value="10"><button type="button" class="btn-generate"
-                        onclick="rotateChild('y')">Rotate
-                    </button><br>
-                    ΔZ (deg): <input id="rotZInput" type="number" value="10"><button type="button" class="btn-generate"
-                        onclick="rotateChild('z')">Rotate
-                    </button><br>
+                    <section class="control-section">
+                        <h3>Rotation</h3>
+                        <p class="rotation-help">Rotation in Δ degrees around each axis by clicking the button.</p>
+                        <div class="rotation-fields">
+                            <label for="rotXInput">ΔX (deg):</label>
+                            <input id="rotXInput" type="number" value="10">
+                            <button type="button" class="btn-generate" onclick="rotateChild('x')">Rotate</button>
+                            <label for="rotYInput">ΔY (deg):</label>
+                            <input id="rotYInput" type="number" value="10">
+                            <button type="button" class="btn-generate" onclick="rotateChild('y')">Rotate</button>
+                            <label for="rotZInput">ΔZ (deg):</label>
+                            <input id="rotZInput" type="number" value="10">
+                            <button type="button" class="btn-generate" onclick="rotateChild('z')">Rotate</button>
+                        </div>
+                        <button type="button" class="btn-generate section-action" onclick="resetRotation()">Reset Rotation</button>
+                    </section>
                 </div>
-                <button type="button" class="btn-generate" onclick="resetRotation()">Reset Rotation</button>
 
                 <h3>Matrix & Pose</h3>
-                <div style="margin-bottom: 8px;">
+                <div class="control-block">
                     Show the child frame's 4x4 transformation matrix [row major format] and pose [x,y,z,qx,qy,qz,qw].<br>
                 </div>
                 <button type="button" class="btn-generate" onclick="showMatrix()">Show</button><br>
-                <input type="text" id="matrixOutput" class="outputField" readonly placeholder="4x4 Matrix">
+                <textarea id="matrixOutput" class="outputField matrix-output" rows="4" readonly placeholder="4x4 Matrix"></textarea>
                 <input type="text" id="poseOutput" class="outputField" readonly placeholder="[x,y,z,qx,qy,qz,qw]">
             </div>
             <div id="framePlot"></div>
