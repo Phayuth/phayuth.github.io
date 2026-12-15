@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>GCC Command Generator</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .tool-intro {
+            color: #666;
+            line-height: 1.6;
+            max-width: 850px;
+        }
+
+        .gcc-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(290px, .65fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .gcc-panel {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+        }
+
+        .gcc-panel h2,
+        .gcc-panel h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 9px;
+        }
+
+        .gcc-panel h3 {
+            font-size: 17px;
+            margin-top: 22px;
+        }
+
+        .gcc-presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: -2px 0 20px;
+        }
+
+        .gcc-presets button {
+            margin: 0;
+            padding: 7px 11px;
+            color: #333;
+            background: #f1f8e9;
+            border: 1px solid #c8e6c9;
+            font-size: 13px;
+        }
+
+        .gcc-presets button:hover {
+            background: #dcedc8;
+        }
+
+        .gcc-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 18px;
+        }
+
+        .gcc-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .gcc-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .gcc-field label {
+            width: auto;
+            margin: 0;
+            font-size: 13px;
+            color: #444;
+        }
+
+        .gcc-field input,
+        .gcc-field select {
+            box-sizing: border-box;
+            width: 100%;
+            margin: 0;
+            min-height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #cfd4da;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 14px;
+        }
+
+        .gcc-field select[multiple] {
+            height: 112px;
+        }
+
+        .gcc-checks {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 12px;
+            margin-top: 3px;
+        }
+
+        .gcc-check {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 42px;
+            box-sizing: border-box;
+            padding: 9px 12px;
+            color: #444;
+            font-size: 14px;
+            line-height: 1.35;
+            background: #f8f9fa;
+            border: 1px solid #e1e5e8;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .gcc-check:hover {
+            background: #f1f8e9;
+            border-color: #a5d6a7;
+        }
+
+        .gcc-check input {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 auto;
+            margin: 0;
+            accent-color: #4CAF50;
+        }
+
+        .gcc-output {
+            position: sticky;
+            top: 20px;
+        }
+
+        .gcc-output textarea {
+            box-sizing: border-box;
+            width: 100%;
+            height: 150px;
+            margin: 0;
+            color: #e8f5e9;
+            background: #263238;
+            border: 0;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .gcc-status {
+            min-height: 20px;
+            color: #4CAF50;
+            font-size: 13px;
+            margin: 8px 0 0;
+        }
+
+        .gcc-status.warning {
+            color: #a15c00;
+        }
+
+        .gcc-button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 0;
+        }
+
+        .gcc-button-row button {
+            margin: 0;
+            padding: 8px 14px;
+        }
+
+        .gcc-reference {
+            margin-top: 20px;
+            overflow-x: auto;
+        }
+
+        .gcc-reference input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cfd4da;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .gcc-reference table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #fff;
+        }
+
+        .gcc-reference th,
+        .gcc-reference td {
+            text-align: left;
+            vertical-align: top;
+            padding: 9px 10px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .gcc-reference th {
+            color: #333;
+            background: #f1f8e9;
+        }
+
+        .gcc-reference code {
+            color: #1b5e20;
+            white-space: nowrap;
+        }
+
+        .gcc-add {
+            margin: 0;
+            padding: 5px 9px;
+            background: #4CAF50;
+            font-size: 12px;
+        }
+
+        .gcc-add:hover {
+            background: #388E3C;
+        }
+
+        @media (max-width: 900px) {
+            .gcc-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .gcc-output {
+                position: static;
+            }
+        }
+
+        @media (max-width: 560px) {
+
+            .gcc-form-grid,
+            .gcc-checks {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <a href="../index.html">Home</a>
+    </div>
+
+    <div class="content">
+        <h1>GCC Command Generator</h1>
+        <p class="tool-intro">Build a GCC command interactively. Choose the compiler, source files, warnings,
+            optimization
+            and linker options below. The command preview updates as you work and can be copied directly to a terminal.
+        </p>
+        <p class="tool-intro">See reference here <a href="https://gcc.gnu.org/onlinedocs/gcc/Option-Summary.html" target="_blank"
+            rel="noopener noreferrer">GCC Option Index</a>.</p>
+
+        <div class="gcc-layout">
+            <section class="gcc-panel">
+                <h2>Compiler options</h2>
+                <div class="gcc-presets" aria-label="Command presets">
+                    <button type="button" data-preset="debug">Debug build</button>
+                    <button type="button" data-preset="release">Release build</button>
+                    <button type="button" data-preset="performance">High performance</button>
+                    <button type="button" data-preset="shared">Shared library</button>
+                </div>
+                <div class="gcc-form-grid">
+                    <div class="gcc-field">
+                        <label for="compiler">Compiler</label>
+                        <select id="compiler">
+                            <option>gcc</option>
+                            <option>g++</option>
+                            <option>clang</option>
+                            <option>clang++</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="standard">Language standard</label>
+                        <select id="standard">
+                            <option value="">Default</option>
+                            <option>c23</option>
+                            <option>c17</option>
+                            <option>c11</option>
+                            <option>c99</option>
+                            <option>c++23</option>
+                            <option>c++20</option>
+                            <option>c++17</option>
+                            <option>c++14</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field full">
+                        <label for="sources">Input source file(s)</label>
+                        <input id="sources" type="text" value="main.c" placeholder="main.c utils.c">
+                    </div>
+                    <div class="gcc-field">
+                        <label for="output">Output file (-o)</label>
+                        <input id="output" type="text" value="main" placeholder="program">
+                    </div>
+                    <div class="gcc-field">
+                        <label for="optimization">Optimization</label>
+                        <select id="optimization">
+                            <option value="">None</option>
+                            <option>-O0 (none)</option>
+                            <option>-O1</option>
+                            <option selected>-O2</option>
+                            <option>-O3</option>
+                            <option>-Os (size)</option>
+                            <option>-Ofast</option>
+                            <option>-Og (debug)</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field full">
+                        <label for="warnings">Warnings (Ctrl/Cmd-click for multiple)</label>
+                        <select id="warnings" multiple>
+                            <option value="-Wall" selected>-Wall — common warnings</option>
+                            <option value="-Wextra" selected>-Wextra — extra warnings</option>
+                            <option value="-Wpedantic">-Wpedantic — strict ISO checks</option>
+                            <option value="-Wconversion">-Wconversion — implicit conversions</option>
+                            <option value="-Wshadow">-Wshadow — shadowed variables</option>
+                            <option value="-Werror">-Werror — warnings are errors</option>
+                            <option value="-Wno-unused-parameter">-Wno-unused-parameter</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field full">
+                        <label>Build mode</label>
+                        <div class="gcc-checks">
+                            <label class="gcc-check"><input id="debug" type="checkbox"> Debug symbols (-g)</label>
+                            <label class="gcc-check"><input id="compileOnly" type="checkbox"> Compile only (-c)</label>
+                            <label class="gcc-check"><input id="shared" type="checkbox"> Shared library
+                                (-shared)</label>
+                            <label class="gcc-check"><input id="pic" type="checkbox"> Position independent
+                                (-fPIC)</label>
+                            <label class="gcc-check"><input id="pipe" type="checkbox"> Use pipes (-pipe)</label>
+                            <label class="gcc-check"><input id="verbose" type="checkbox"> Verbose output (-v)</label>
+                            <label class="gcc-check"><input id="dependencies" type="checkbox"> Generate dependencies
+                                (-MMD)</label>
+                        </div>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="sanitizer">Runtime sanitizer</label>
+                        <select id="sanitizer">
+                            <option value="">None</option>
+                            <option value="-fsanitize=address">Address (-fsanitize=address)</option>
+                            <option value="-fsanitize=undefined">Undefined behavior</option>
+                            <option value="-fsanitize=thread">Thread sanitizer</option>
+                            <option value="-fsanitize=leak">Leak sanitizer</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="architecture">Target architecture</label>
+                        <select id="architecture">
+                            <option value="">Default</option>
+                            <option>-m32</option>
+                            <option>-m64</option>
+                            <option>-march=native</option>
+                            <option>-march=x86-64</option>
+                            <option>-mtune=native</option>
+                            <option>-mcpu=native</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="cpuFeatures">CPU features (Ctrl/Cmd-click for multiple)</label>
+                        <select id="cpuFeatures" multiple>
+                            <option value="-mavx">AVX (-mavx)</option>
+                            <option value="-mavx2">AVX2 (-mavx2)</option>
+                            <option value="-mfma">FMA (-mfma)</option>
+                            <option value="-msse4.2">SSE4.2 (-msse4.2)</option>
+                            <option value="-mbmi2">BMI2 (-mbmi2)</option>
+                            <option value="-mpopcnt">POPCNT (-mpopcnt)</option>
+                            <option value="-mavx512f">AVX-512F (-mavx512f)</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field full">
+                        <label for="performanceFlags">Performance tuning (Ctrl/Cmd-click for multiple)</label>
+                        <select id="performanceFlags" multiple>
+                            <option value="-flto">LTO — optimize across translation units</option>
+                            <option value="-fno-plt">No PLT — reduce shared-call overhead</option>
+                            <option value="-fomit-frame-pointer">Omit frame pointer — free a register</option>
+                            <option value="-funroll-loops">Unroll loops where profitable</option>
+                            <option value="-finline-functions">Inline functions more aggressively</option>
+                            <option value="-ftree-vectorize">Enable tree vectorization</option>
+                            <option value="-fvect-cost-model=dynamic">Dynamic vectorization cost model</option>
+                            <option value="-falign-functions=32">Align functions for instruction fetch</option>
+                            <option value="-ffast-math">Fast math — allows IEEE/standard tradeoffs</option>
+                            <option value="-fno-math-errno">Do not set errno for math functions</option>
+                            <option value="-fno-semantic-interposition">Assume internal symbols are not interposed
+                            </option>
+                        </select>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="profileMode">Profile-guided optimization</label>
+                        <select id="profileMode">
+                            <option value="">None</option>
+                            <option value="-fprofile-generate">Generate profile data (instrumented build)</option>
+                            <option value="-fprofile-use">Use profile data (optimized build)</option>
+                        </select>
+                    </div>
+                    <div class="gcc-field">
+                        <label for="profilePath">Profile data path</label>
+                        <input id="profilePath" type="text" placeholder="profiles (optional)">
+                    </div>
+                    <div class="gcc-field">
+                        <label for="includeDirs">Include directories (-I)</label>
+                        <input id="includeDirs" type="text" placeholder="include /usr/local/include">
+                    </div>
+                    <div class="gcc-field">
+                        <label for="libraryDirs">Library directories (-L)</label>
+                        <input id="libraryDirs" type="text" placeholder="lib /usr/local/lib">
+                    </div>
+                    <div class="gcc-field">
+                        <label for="libraries">Libraries (-l)</label>
+                        <input id="libraries" type="text" placeholder="m pthread">
+                    </div>
+                    <div class="gcc-field full">
+                        <label for="linkerFlags">Linker flags (-Wl,)</label>
+                        <input id="linkerFlags" type="text" placeholder="-rpath,/usr/local/lib">
+                    </div>
+                    <div class="gcc-field full">
+                        <label for="extraFlags">Additional flags</label>
+                        <input id="extraFlags" type="text" placeholder="-DDEBUG -DMAX_SIZE=100">
+                    </div>
+                </div>
+            </section>
+
+            <section class="gcc-panel gcc-output">
+                <h2>Live command</h2>
+                <textarea id="commandOutput" readonly aria-label="Generated GCC command"></textarea>
+                <p id="status" class="gcc-status" aria-live="polite"></p>
+                <div class="gcc-button-row">
+                    <button class="btn-copy" id="copyCommand" type="button">Copy command</button>
+                    <button class="btn-generate" id="resetCommand" type="button">Reset</button>
+                </div>
+                <h3>Quick tips</h3>
+                <ul>
+                    <li>Use <code>-c</code> to create object files without linking.</li>
+                    <li>Use <code>-g -O0</code> when stepping through code in a debugger.</li>
+                    <li>Place libraries after source/object files for reliable linking.</li>
+                    <li><code>-march=native</code> targets this machine and may reduce portability.</li>
+                    <li><code>-ffast-math</code> can change floating-point edge-case behavior.</li>
+                </ul>
+            </section>
+        </div>
+
+        <section class="gcc-panel gcc-reference">
+            <h2>GCC option reference</h2>
+            <p>Search the commonly used GCC options, then select <strong>Add</strong> to place a flag in Additional
+                flags.</p>
+            <input id="flagSearch" type="search" placeholder="Search flags, categories, or descriptions..."
+                aria-label="Search GCC options">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="flagTable"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script src="gcc_cli_generator.js"></script>
+</body>
+
+</html>
